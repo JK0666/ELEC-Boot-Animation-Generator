@@ -1,27 +1,39 @@
 # ELEC Boot Animation Generator
 
-Create a boot animation from a local video or animated image in Kodi. Trim the clip, choose fit or center crop, and preview it before applying.
+Turn a local video, GIF or APNG into a Kodi boot animation. Trim, fit or crop the clip, then preview it before applying.
 
-**[Download RC2 for Kodi](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/tag/v1.1.0-rc2)** · Choose the `script.elec.bootanimation` ZIP under Assets. In Kodi, select **Add-ons → Install from zip file**. Open the add-on under Program add-ons. Installation alone leaves the boot screen unchanged.
+**[Download RC7 for Kodi](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/v1.1.0-rc7/script.elec.bootanimation-1.1.0.rc7.zip)** · [Release notes](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/tag/v1.1.0-rc7)
 
-| Platform | Output | Requirements |
+## What’s new in RC7
+
+- Follow Kodi’s language automatically or choose English, Traditional Chinese or Simplified Chinese.
+- Choose a frame rate and adjust the clip to 3–8 seconds. Boot logs are optional and off by default.
+- On compatible CoreELEC devices, play once and hold the last frame. The player tries VSync and double buffering, falls back to timed or single-buffer playback when needed, and keeps native playback on unsupported layouts. Native playback may loop. Kodi can take over early.
+
+| Platform | Output | Recommended clip |
 | --- | --- | --- |
-| LibreELEC Hades | 1080p or 4K at 24, 30 or 60 fps, 3–4 seconds | F1.3.2.9 x86_64, hades-picture, Python 3, libavcodec 63, libavutil 61, libswscale 10, one connected 32-bit Intel or AMD framebuffer at 1080p or 4K |
-| CoreELEC | 1080p PNG sequence at 15 or 30 fps, up to 5 seconds | ARM or ARM64 with a compatible forbxy /flash/progress loader |
+| CoreELEC ARM / ARM64 with a compatible `/flash/progress` loader | 1080p24 or 30 | 3–6 s plus a 1 s still tail. Try 24 fps on older devices. |
+| LibreELEC Hades x86_64 with `hades-picture` | 1080p or 4K at 30 or 60 fps | 4–6 s. Choose the first or last frame for the static splash. |
 
-- Supply your own MP4, MOV, MKV, AVI, WebM, GIF or APNG. Codec support depends on FFmpeg. If missing, the add-on asks before downloading FFmpeg from GitHub with a gh-proxy.org fallback and SHA-256 verification.
-- On Hades, choose the first or last frame for the static splash. The original is backed up under `/storage/backup/elec-bootanimation/original-backup`. CoreELEC uses `ce-original` under the same parent.
-- **Back up your system first.** Applying or restoring may briefly enable writes to `/flash`. Keep power connected. Restore the original splash through the add-on before uninstalling.
-- RC2 passed isolated tests. An earlier build booted on Intel. A full boot with this public ZIP remains unverified on Intel, AMD and CoreELEC.
+## Quick start
+
+1. In Kodi, open **Add-ons → Install from zip file** and select the downloaded ZIP.
+2. Open **Program add-ons → ELEC Boot Animation Generator**. Choose a local clip, preferably an H.264 MP4 with gentle motion.
+3. Set the duration and frame rate, preview, then reopen the add-on and apply. Installation alone leaves the boot screen unchanged.
+
+Back up first. Keep power connected while applying or restoring. Restore the original splash before uninstalling. RC7 is a prerelease. Full boot and on-screen language switching still need hardware verification.
 
 ## 简体中文
 
-在 Kodi 中选择本地视频或动态图像，设置裁剪范围、时长与帧率，预览后再应用。支持英语、简体中文和繁体中文。请自行准备素材。
+[下载 RC7 插件](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/v1.1.0-rc7/script.elec.bootanimation-1.1.0.rc7.zip)
 
-从上方下载页的 Assets 中选择插件 ZIP，在 Kodi 中通过“从 ZIP 文件安装”安装。安装后不会自动更改开机画面。
+- 默认跟随 Kodi 语言，也可手动选择繁体中文、简体中文或英文。
+- 支持 3–8 秒自动变速、帧率选择及可选启动日志。
+- CE 支持 1080p24／30，建议 3–6 秒，另加 1 秒尾帧。旧机建议 24 fps。兼容设备支持单次播放并停留在尾帧。垂直同步或翻页不可用时自动降级，原生播放可能循环。
+- Hades 支持 1080p 或 4K 30／60 fps，建议 4–6 秒，可选首帧或尾帧作为静态图。
 
-- LibreELEC Hades 可选择首帧或尾帧作为静态开机图，首次备份保留原图。CoreELEC 需要兼容的动画加载程序。具体版本和输出规格见上表。
-- 请先备份系统。应用或还原时可能短暂写入 `/flash`，请勿断电。卸载前请先在插件内还原。
-- 此版本已通过隔离测试，尚未在 Intel、AMD 或 CoreELEC 设备上完成公开版重启验证。
+在 Kodi 中选择「从 ZIP 文件安装」，打开插件，选择本地视频 → 设置时长及帧率 → 预览 → 重新打开插件并应用。建议使用画面变化平缓的 H.264 MP4。
 
-Independent add-on by **JK0666**. Special thanks to **forbxy**, author of the original CoreELEC Boot Animation Generator.
+请先备份，应用或还原时请勿断电，卸载前请还原原始画面。此预发布版仍待实机开机及语言切换验证。
+
+Independent add-on by **JK0666**. Special thanks to **forbxy**, author of CoreELEC Boot Animation Generator.
