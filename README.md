@@ -1,10 +1,29 @@
 # ELEC Boot Animation Generator
 
+**[CE/LE ZIP](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/v1.1.0-rc7/script.elec.bootanimation-1.1.0.rc7.zip)** · **[RK3588 ZIP](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/rk-v1.1.0/script.elec.bootanimation.rk-1.1.0-RK3588-LE.zip)**
+
+Choose one ZIP for your system. 在 Kodi 选择「从 ZIP 文件安装」，按设备选择其中一个安装包。
+
+| Download 下载 | Platform 适用平台 | Scope 使用范围 |
+|---|---|---|
+| [CE/LE ZIP](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/v1.1.0-rc7/script.elec.bootanimation-1.1.0.rc7.zip) | CoreELEC ARM / ARM64 · LibreELEC Hades x86_64 | RC7 · Manual download only. CE may restart the animation. 手动下载，CE 可能重复起播。 |
+| [RK3588 ZIP](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/rk-v1.1.0/script.elec.bootanimation.rk-1.1.0-RK3588-LE.zip) | LibreELEC ARM64 · RK3588 / RK3588S | 1.1.0 · One-boot playback on R2011 only. 仅 R2011 可单次试播，其他机型仅检测。 |
+
+## RK3588 / RK3588S · 1.1.0
+
+Run diagnostics first. On a compatible R2011, select a local H.264 MP4, start with 1080p24 for 4 seconds, preview, then reopen the add-on to enable one boot. Installation alone does not start a test. Cancel and remove the test service before uninstalling.
+
+内置离线 ARM64 FFmpeg。先运行兼容性检测。R2011 用户可选择本地 H.264 MP4，建议 1080p24、4 秒。预览后重新打开插件，选择下次开机试播。安装本身不会改变开机画面。卸载前请先取消并移除试播服务。
+
+[RK3588 release notes](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/tag/rk-v1.1.0)
+
+## CE/LE · 1.1.0 RC7
+
 Turn a local video, GIF or APNG into a Kodi boot animation. Trim, fit or crop the clip, then preview it before applying.
 
 **[Download RC7 for Kodi](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/v1.1.0-rc7/script.elec.bootanimation-1.1.0.rc7.zip)** · [Release notes](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/tag/v1.1.0-rc7)
 
-## What’s new in RC7
+### What’s new in RC7
 
 - Follow Kodi’s language automatically or choose English, Traditional Chinese or Simplified Chinese.
 - Choose a frame rate and adjust the clip to 3–8 seconds. Boot logs are optional and off by default.
@@ -15,7 +34,7 @@ Turn a local video, GIF or APNG into a Kodi boot animation. Trim, fit or crop th
 | CoreELEC ARM / ARM64 with a compatible `/flash/progress` loader | 1080p24 or 30 | 3–6 s plus a 1 s still tail. Try 24 fps on older devices. |
 | LibreELEC Hades x86_64 with `hades-picture` | 1080p or 4K at 30 or 60 fps | 4–6 s. Choose the first or last frame for the static splash. |
 
-## Quick start
+### Quick start
 
 1. In Kodi, open **Add-ons → Install from zip file** and select the downloaded ZIP.
 2. Open **Program add-ons → ELEC Boot Animation Generator**. Choose a local clip, preferably an H.264 MP4 with gentle motion.
@@ -23,7 +42,7 @@ Turn a local video, GIF or APNG into a Kodi boot animation. Trim, fit or crop th
 
 Back up first. Keep power connected while applying or restoring. Restore the original splash before uninstalling. RC7 is a prerelease. Full boot and on-screen language switching still need hardware verification.
 
-## 简体中文
+### CE/LE 使用说明
 
 [下载 RC7 插件](https://github.com/JK0666/ELEC-Boot-Animation-Generator/releases/download/v1.1.0-rc7/script.elec.bootanimation-1.1.0.rc7.zip)
 
